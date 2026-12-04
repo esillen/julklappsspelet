@@ -317,8 +317,7 @@ function releaseSnowball(child) {
     vy: Math.sin(angle) * 270,
     life: 2.35,
     owner: child,
-    ignoredCover: child.cover,
-    coverGrace: child.cover ? .22 : 0
+    obstacleGrace: .38
   });
   child.throwReleased = true;
   child.hasSnowball = false;
@@ -480,7 +479,7 @@ function update(dt) {
     ball.x += ball.vx * dt;
     ball.y += ball.vy * dt;
     ball.life -= dt;
-    ball.coverGrace = Math.max(0, (ball.coverGrace || 0) - dt);
+    ball.obstacleGrace = Math.max(0, (ball.obstacleGrace || 0) - dt);
     ball.z = 16 + Math.sin((2.2 - ball.life) * Math.PI * 2.1) * 28;
     if (ball.life > 0 && player.invulnerable <= 0 && distanceSq(ball, player) < (player.radius + 10) ** 2) {
       ball.life = 0;
@@ -489,10 +488,9 @@ function update(dt) {
       snowballImpact(player.x, player.y);
       changeHealth(-1);
     }
-    if (ball.life > 0) {
+    if (ball.life > 0 && ball.obstacleGrace <= 0) {
       for (const cover of decorations) {
         if (!window.childTactics.isCover(cover)) continue;
-        if (cover === ball.ignoredCover && ball.coverGrace > 0) continue;
         const collisionRadius = cover.kind === "tree" ? Math.max(19, cover.size * 1.15) : Math.max(15, cover.size * .8);
         if (distanceSq(ball, cover) < collisionRadius ** 2) {
           ball.life = 0;
