@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071b24" />
+    <title>Rädda julen!</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <canvas id="game" aria-label="Julspel"></canvas>
+
+      <section class="hud" aria-live="polite">
+        <div class="stats">
+          <div><span>Presenter</span><strong id="score">0 / 20</strong></div>
+          <div><span>Hjärtan</span><strong id="health">♥ ♥ ♥</strong></div>
+        </div>
+      </section>
+
+      <section id="startPanel" class="panel">
+        <p class="eyebrow">Tomteverkstaden behöver dig</p>
+        <h1>Rädda julen!</h1>
+        <p>
+          Spring ut på gården och samla alla presenter innan barnens
+          snöbollskrig stoppar dig.
+        </p>
+        <button id="startButton" type="button">Starta spelet</button>
+        <div class="controls">
+          <span><kbd>WASD</kbd> / <kbd>pilar</kbd> Flytta</span>
+          <span><kbd>Gamepad</kbd> Styrspak + A</span>
+        </div>
+      </section>
+
+      <section id="messagePanel" class="panel panel--compact" hidden>
+        <p id="messageEyebrow" class="eyebrow">Bra jobbat!</p>
+        <h2 id="messageTitle">Julen är räddad!</h2>
+        <p id="messageText"></p>
+        <p class="end-code">Koden för kupans juljakt är <strong><code>GJWOD</code></strong></p>
+        <button id="restartButton" type="button">Spela igen</button>
+      </section>
+
+      <div id="gamepadStatus" class="gamepad-status">Handkontroll: inte ansluten</div>
+    </main>
+    <script src="vendor/WebAudioFontPlayer.js"></script>
+    <script src="assets/audio/0090_FluidR3_GM_sf2_file.js"></script>
+    <script src="assets/audio/0480_FluidR3_GM_sf2_file.js"></script>
+    <script src="assets/audio/0320_FluidR3_GM_sf2_file.js"></script>
+    <script src="assets/audio/0730_FluidR3_GM_sf2_file.js"></script>
+    <script src="assets/audio/0600_FluidR3_GM_sf2_file.js"></script>
+    <script src="assets/audio/0000_FluidR3_GM_sf2_file.js"></script>
+    <script src="assets/audio/0710_FluidR3_GM_sf2_file.js"></script>
+    <script src="assets/audio/0520_FluidR3_GM_sf2_file.js"></script>
+    <script src="music.js"></script>
+    <script src="sound.js"></script>
+    <script src="child-ai.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
